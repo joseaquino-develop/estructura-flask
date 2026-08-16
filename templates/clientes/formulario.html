@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if cliente %}
+            Editar Cliente
+        {% else %}
+            Nuevo Cliente
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>Mi Proyecto Flask</h2>
+
+        <div>
+            <a href="/">Inicio</a>
+            <a href="/contacto">Contacto</a>
+            <a href="/clientes">Clientes</a>
+        </div>
+    </nav>
+
+    <main>
+
+        {% if cliente %}
+            <h1>Actualizar Cliente</h1>
+        {% else %}
+            <h1>Crear Cliente</h1>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Nombre:</label>
+            <input
+                type="text"
+                name="nombre"
+                value="{{ cliente.nombre if cliente else '' }}"
+                required
+            >
+
+            <br><br>
+
+            <label>Apellido:</label>
+            <input
+                type="text"
+                name="apellido"
+                value="{{ cliente.apellido if cliente else '' }}"
+                required
+            >
+
+            <br><br>
+
+            <label>Correo:</label>
+            <input
+                type="email"
+                name="correo"
+                value="{{ cliente.correo if cliente else '' }}"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Guardar
+            </button>
+
+            <a href="{{ url_for('listar_clientes') }}">
+                Cancelar
+            </a>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

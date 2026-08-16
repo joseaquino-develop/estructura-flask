@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>Mi Proyecto Flask</h2>
+
+        <div>
+
+            <a href="/">Inicio</a>
+
+            <a href="/contacto">
+                Contacto
+            </a>
+
+            <a href="/clientes">
+                Clientes
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <h1>Lista de Clientes</h1>
+
+        <br>
+
+        <a href="{{ url_for('crear_cliente') }}">
+            + Nuevo Cliente
+        </a>
+
+        <br><br>
+
+
+        <table border="1" cellpadding="10">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for cliente in clientes %}
+
+                <tr>
+
+                    <td>
+                        {{ cliente.id }}
+                    </td>
+
+                    <td>
+                        {{ cliente.nombre }}
+                    </td>
+
+                    <td>
+                        {{ cliente.apellido }}
+                    </td>
+
+                    <td>
+                        {{ cliente.correo }}
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('editar_cliente', id=cliente.id) }}">
+                            Editar
+                        </a>
+
+                        |
+
+                        <a href="{{ url_for('eliminar_cliente', id=cliente.id) }}"
+                           onclick="return confirm('¿Deseas eliminar este cliente?')">
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </main>
+
+</body>
+
+</html>
